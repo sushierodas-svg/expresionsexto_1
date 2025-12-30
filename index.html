@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía Didáctica: Expresión oral y comunicación</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Variables de color - Identidad Escolaris */
+        :root {
+            --naranja-quemado: #db6015;
+            --amarillo-dorado: #f7be00;
+            --azul-oscuro: #244b5a;
+            --rojo-ladrillo: #993921;
+            --azul-claro-bg: #f0f8ff;
+            --blanco: #ffffff;
+            --gris-claro: #f5f5f5;
+            --sombra: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--azul-claro-bg);
+            overflow: hidden;
+        }
+
+        .contenedor-principal {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--azul-claro-bg) 0%, #e8f4ff 100%);
+        }
+
+        .diapositiva-wrapper {
+            width: 90%;
+            max-width: 1000px;
+            height: 90vh;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .diapositiva {
+            display: none;
+            width: 100%;
+            height: 100%;
+            padding: 60px 50px;
+            animation: slideIn 0.5s ease-in-out;
+            overflow-y: auto;
+            background: white;
+        }
+
+        .diapositiva.activa {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Navegación */
+        .barra-navegacion {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 30px;
+            background: linear-gradient(90deg, var(--azul-oscuro) 0%, #2e5a6f 100%);
+            position: absolute;
+            top: 0;
+            width: 100%;
+            z-index: 100;
+        }
+
+        .info-leccion {
+            color: white;
+            font-size: 12px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .numero-diapositiva {
+            color: var(--amarillo-dorado);
+            font-weight: bold;
+        }
+
+        .flecha {
+            background: var(--naranja-quemado);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 24px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(219, 96, 21, 0.3);
+        }
+
+        .flecha:hover {
+            background: var(--rojo-ladrillo);
+            transform: scale(1.1);
+            box-shadow: 0 6px 15px rgba(219, 96, 21, 0.4);
+        }
+
+        .flecha:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            box-shadow: none;
+            transform: scale(1);
+        }
+
+        /* Estilos de contenido */
+        .portada {
+            background: linear-gradient(135deg, var(--azul-oscuro) 0%, var(--azul-oscuro) 50%, var(--naranja-quemado) 100%);
+            color: white;
+            text-align: center;
+            justify-content: center !important;
+        }
+
+        .portada h1 {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .portada .tema {
+            font-size: 1.8em;
+            margin-bottom: 30px;
+            font-weight: 300;
+            color: var(--amarillo-dorado);
+        }
+
+        .portada .detalles {
+            font-size: 1.1em;
+            margin-bottom: 40px;
+            opacity: 0.95;
+            line-height: 1.6;
+        }
+
+        .icono-portada {
+            font-size: 120px;
+            margin: 30px 0;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .portada .mensaje {
+            font-size: 1.3em;
+            margin-top: 30px;
+            font-style: italic;
+            font-weight: 500;
+            color: var(--amarillo-dorado);
+        }
+
+        h2 {
+            color: var(--azul-oscuro);
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            border-bottom: 4px solid var(--naranja-quemado);
+            padding-bottom: 15px;
+        }
+
+        h3 {
+            color: var(--naranja-quemado);
+            font-size: 1.5em;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+
+        p {
+            font-size: 1.1em;
+            line-height: 1.8;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .contenido-principal {
+            padding-top: 80px;
+            overflow-y: auto;
+        }
+
+        /* Objetivos */
+        .objetivo-item {
+            background: linear-gradient(90deg, var(--azul-claro-bg) 0%, #e8f4ff 100%);
+            padding: 20px;
+            margin: 15px 0;
+            border-left: 6px solid var(--naranja-quemado);
+            border-radius: 8px;
+            font-size: 1.05em;
+            color: var(--azul-oscuro);
+            font-weight: 500;
+        }
+
+        .objetivo-item:before {
+            content: "✓ ";
+            color: var(--naranja-quemado);
+            font-weight: bold;
+            font-size: 1.3em;
+            margin-right: 10px;
+        }
+
+        /* Preguntas de activación */
+        .pregunta-reflexion {
+            background: var(--gris-claro);
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 10px;
+            border-left: 6px solid var(--amarillo-dorado);
+            font-size: 1.1em;
+            color: var(--azul-oscuro);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .pregunta-reflexion .icono {
+            font-size: 2.5em;
+            min-width: 50px;
+        }
+
+        /* Palabras clave */
+        .palabra-clave {
+            background: linear-gradient(135deg, var(--naranja-quemado) 0%, var(--rojo-ladrillo) 100%);
+            color: white;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 12px;
+            box-shadow: var(--sombra);
+        }
+
+        .palabra-clave .termino {
+            font-size: 1.4em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .palabra-clave .definicion {
+            font-size: 1em;
+            line-height: 1.6;
+            opacity: 0.95;
+        }
+
+        /* Contenido con esquemas */
+        .esquema {
+            background: var(--azul-claro-bg);
+            padding: 30px;
+            border-radius: 12px;
+            margin: 25px 0;
+            border: 3px solid var(--naranja-quemado);
+        }
+
+        .elemento-esquema {
+            background: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border-left: 6px solid var(--amarillo-dorado);
+            font-weight: 500;
+            color: var(--azul-oscuro);
+        }
+
+        /* Exploración visual */
+        .explorador {
+            background: var(--azul-claro-bg);
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .imagen-explorador {
+            width: 100%;
+            max-width: 500px;
+            height: 300px;
+            background: linear-gradient(135deg, var(--naranja-quemado) 0%, var(--amarillo-dorado) 100%);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 100px;
+            margin: 30px auto;
+            box-shadow: var(--sombra);
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .imagen-explorador:hover {
+            transform: scale(1.05);
+        }
+
+        .etiqueta-elemento {
+            position: absolute;
+            background: var(--azul-oscuro);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .etiqueta-elemento:hover {
+            background: var(--naranja-quemado);
+            transform: scale(1.1);
+        }
+
+        .instruccion-interactiva {
+            font-size: 1.05em;
+            color: var(--naranja-quemado);
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        /* Actividades */
+        .actividad {
+            background: var(--gris-claro);
+            padding: 30px;
+            border-radius: 12px;
+            margin: 20px 0;
+        }
+
+        .pregunta-multiple {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 6px solid var(--naranja-quemado);
+        }
+
+        .pregunta-multiple p {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: var(--azul-oscuro);
+            margin-bottom: 20px;
+        }
+
+        .opcion {
+            background: white;
+            border: 2px solid #ddd;
+            padding: 15px 20px;
+            margin: 12px 0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.05em;
+            font-weight: 500;
+        }
+
+        .opcion:hover {
+            background: var(--azul-claro-bg);
+            border-color: var(--naranja-quemado);
+            transform: translateX(5px);
+        }
+
+        .opcion.seleccionada {
+            background: var(--azul-claro-bg);
+            border-color: var(--naranja-quemado);
+            color: var(--naranja-quemado);
+        }
+
+        .retroalimentacion {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 8px;
+            font-weight: 500;
+            display: none;
+            animation: slideDown 0.4s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .retroalimentacion.visible {
+            display: block;
+        }
+
+        .retroalimentacion.correcta {
+            background: #d4edda;
+            border-left: 6px solid #28a745;
+            color: #155724;
+        }
+
+        .retroalimentacion.correcta:before {
+            content: "✓ ";
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .retroalimentacion.incorrecta {
+            background: #f8d7da;
+            border-left: 6px solid #dc3545;
+            color: #721c24;
+        }
+
+        .retroalimentacion.incorrecta:before {
+            content: "✗ ";
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .boton-reintentar {
+            background: var(--naranja-quemado);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 6px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .boton-reintentar:hover {
+            background: var(--rojo-ladrillo);
+            transform: scale(1.05);
+        }
+
+        /* Juego educativo */
+        .juego-contenedor {
+            background: var(--azul-claro-bg);
+            padding: 30px;
+            border-radius: 12px;
+            margin-top: 20px;
+        }
+
+        .tarjeta-clasificacion {
+            background: white;
+            padding: 20px;
+            margin: 12px;
+            border-radius: 8px;
+            border: 3px solid #ddd;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            text-align: center;
+            font-size: 1.05em;
+            display: inline-block;
+            min-width: 150px;
+        }
+
+        .tarjeta-clasificacion:hover {
+            transform: scale(1.05);
+            border-color: var(--naranja-quemado);
+            background: var(--azul-claro-bg);
+        }
+
+        .tarjeta-clasificacion.correcta {
+            background: #d4edda;
+            border-color: #28a745;
+            color: #155724;
+        }
+
+        .tarjeta-clasificacion.incorrecta {
+            background: #f8d7da;
+            border-color: #dc3545;
+            color: #721c24;
+            animation: shake 0.4s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        /* Aplicación práctica */
+        .caso-practico {
+            background: linear-gradient(135deg, var(--azul-claro-bg) 0%, #e8f4ff 100%);
+            padding: 30px;
+            border-radius: 12px;
+            margin: 20px 0;
+            border-left: 6px solid var(--naranja-quemado);
+        }
+
+        .caso-practico .titulo {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: var(--azul-oscuro);
+            margin-bottom: 15px;
+        }
+
+        .caso-practico .descripcion {
+            font-size: 1.05em;
+            color: #333;
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
+
+        .area-respuesta {
+            background: white;
+            border: 2px dashed var(--amarillo-dorado);
+            padding: 20px;
+            border-radius: 8px;
+            min-height: 100px;
+            margin-top: 15px;
+            font-style: italic;
+            color: #666;
+        }
+
+        /* Repaso */
+        .pregunta-repaso {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border-left: 6px solid var(--amarillo-dorado);
+        }
+
+        .pregunta-repaso p {
+            font-weight: bold;
+            color: var(--azul-oscuro);
+            margin-bottom: 15px;
+        }
+
+        /* Metacognición */
+        .reflexion-contenedor {
+            background: linear-gradient(135deg, var(--naranja-quemado) 0%, var(--rojo-ladrillo) 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .pregunta-reflexion-final {
+            font-size: 1.3em;
+            margin: 20px 0;
+            font-weight: 500;
+            line-height: 1.6;
+        }
+
+        .area-reflexion {
+            background: rgba(255, 255, 255, 0.2);
+            border: 3px dashed white;
+            border-radius: 10px;
+            padding: 30px;
+            margin-top: 25px;
+            min-height: 120px;
+            font-size: 1em;
+            text-align: center;
+            color: white;
+        }
+
+        /* Cierre */
+        .cierre-contenedor {
+            background: linear-gradient(135deg, var(--amarillo-dorado) 0%, var(--naranja-quemado) 100%);
+            color: white;
+            text-align: center;
+            padding: 60px 40px;
+            border-radius: 15px;
+        }
+
+        .cierre-contenedor h2 {
+            color: white;
+            border-bottom-color: white;
+            font-size: 2.8em;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .sello-logro {
+            font-size: 120px;
+            margin: 40px 0;
+            animation: rotate 2s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .mensaje-cierre {
+            font-size: 1.3em;
+            margin-top: 30px;
+            line-height: 1.8;
+            font-weight: 500;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .diapositiva {
+                padding: 80px 25px 60px 25px;
+                font-size: 0.9em;
+            }
+
+            h2 {
+                font-size: 1.8em;
+            }
+
+            .portada h1 {
+                font-size: 2em;
+            }
+
+            .flecha {
+                width: 40px;
+                height: 40px;
+                font-size: 18px;
+            }
+        }
+
+        /* Scroll suave */
+        .diapositiva {
+            scroll-behavior: smooth;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--azul-claro-bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--naranja-quemado);
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="contenedor-principal">
+        <div class="diapositiva-wrapper">
+            <!-- Barra de navegación -->
+            <div class="barra-navegacion">
+                <div class="info-leccion">
+                    Lección <span class="numero-diapositiva" id="leccion-numero">1</span> | 
+                    Comunicación y Lenguaje | 6° Grado
+                </div>
+                <div class="info-leccion">
+                    Diapositiva <span class="numero-diapositiva" id="diapositiva-actual">1</span> 
+                    de <span class="numero-diapositiva" id="total-diapositivas">13</span>
+                </div>
+            </div>
+
+            <!-- DIAPOSITIVA 1: PORTADA -->
+            <div class="diapositiva activa portada">
+                <h1>Expresión Oral y Comunicación</h1>
+                <div class="icono-portada">🗣️</div>
+                <p class="tema">¡Aprende a comunicarte de manera efectiva!</p>
+                <div class="detalles" style="color: white !important;">
+                    <p style="color: white !important;"><strong style="color: white;">Materia:</strong> Comunicación y Lenguaje</p>
+                    <p style="color: white !important;"><strong style="color: white;">Grado:</strong> 6° Primaria</p>
+                    <p style="color: white !important;"><strong style="color: white;">Lección 1:</strong> Fundamentos de la Comunicación</p>
+                </div>
+                <p class="mensaje">✨ Descubre el poder de expresar tus ideas con claridad ✨</p>
+            </div>
+
+            <!-- DIAPOSITIVA 2: OBJETIVOS -->
+            <div class="diapositiva contenido-principal">
+                <h2>📚 Objetivos de Aprendizaje</h2>
+                <p>Al terminar esta lección, serás capaz de:</p>
+                <div class="objetivo-item">Identificar los elementos básicos de la comunicación y cómo funcionan juntos</div>
+                <div class="objetivo-item">Aplicar técnicas de expresión oral clara en situaciones cotidianas</div>
+                <div class="objetivo-item">Valorar la importancia de la comunicación efectiva en tus relaciones personales</div>
+            </div>
+
+            <!-- DIAPOSITIVA 3: ACTIVACIÓN DE CONOCIMIENTOS PREVIOS -->
+            <div class="diapositiva contenido-principal">
+                <h2>🤔 Activación de Conocimientos</h2>
+                <p>Antes de comenzar, reflexiona en estas preguntas:</p>
+                <div class="pregunta-reflexion">
+                    <div class="icono">❓</div>
+                    <div>¿Qué significa para ti comunicar? ¿Has pensado alguna vez en cómo lo haces?</div>
+                </div>
+                <div class="pregunta-reflexion">
+                    <div class="icono">🎯</div>
+                    <div>¿Crees que hay diferencia entre hablar y comunicar? ¿Cuál sería esa diferencia?</div>
+                </div>
+                <div class="pregunta-reflexion">
+                    <div class="icono">💭</div>
+                    <div>Piensa en una conversación exitosa que hayas tenido. ¿Qué hizo que funcionara bien?</div>
+                </div>
+            </div>
+
+            <!-- DIAPOSITIVA 4: PALABRAS CLAVE -->
+            <div class="diapositiva contenido-principal">
+                <h2>🔑 Palabras Clave</h2>
+                
+                <div class="palabra-clave">
+                    <div class="termino">📢 Comunicación</div>
+                    <div class="definicion">Es el proceso de transmitir información e ideas de una persona a otra. Requiere un emisor (quien habla), un mensaje (lo que se dice), un receptor (quien escucha) y un canal (por dónde se transmite).</div>
+                </div>
+
+                <div class="palabra-clave">
+                    <div class="termino">🗣️ Expresión Oral</div>
+                    <div class="definicion">Es la capacidad de comunicar ideas, sentimientos y pensamientos verbalmente, usando la voz de manera clara, organizada y apropiada para que otros nos entiendan.</div>
+                </div>
+
+                <div class="palabra-clave">
+                    <div class="termino">👂 Escucha Activa</div>
+                    <div class="definicion">Es prestar atención completa al mensaje del otro, sin interrupciones, mostrando interés genuino y entendiendo lo que realmente quiere decir.</div>
+                </div>
+            </div>
+
+            <!-- DIAPOSITIVA 5: CONTENIDO - QUÉ ES LA COMUNICACIÓN -->
+            <div class="diapositiva contenido-principal">
+                <h2>¿Qué es la Comunicación?</h2>
+                
+                <p>La <strong>comunicación</strong> es un proceso fundamental en la vida humana. Desde el momento en que nacemos, nos comunicamos constantemente:</p>
+
+                <div class="esquema">
+                    <p style="font-weight: bold; margin-bottom: 20px; color: var(--azul-oscuro);">A través de diferentes formas:</p>
+                    <div class="elemento-esquema">
+                        <strong>Verbal:</strong> Usando palabras habladas o escritas
+                    </div>
+                    <div class="elemento-esquema">
+                        <strong>No verbal:</strong> Con gestos, expresiones faciales, postura del cuerpo
+                    </div>
+                    <div class="elemento-esquema">
+                        <strong>Paraverbal:</strong> Con el tono de voz, la velocidad al hablar, el volumen
+                    </div>
+                </div>
+
+                <p>La comunicación efectiva ocurre cuando el <strong>emisor</strong> logra que el <strong>receptor</strong> comprenda exactamente lo que quiere transmitir, sin confusiones ni malentendidos.</p>
+            </div>
+
+            <!-- DIAPOSITIVA 6: ELEMENTOS DE LA COMUNICACIÓN -->
+            <div class="diapositiva contenido-principal">
+                <h2>🔄 Elementos de la Comunicación</h2>
+
+                <div class="esquema">
+                    <div class="elemento-esquema" style="border-left-color: var(--naranja-quemado);">
+                        <strong style="color: var(--naranja-quemado);">1. EMISOR</strong> - La persona que envía el mensaje
+                    </div>
+                    <div class="elemento-esquema" style="border-left-color: var(--amarillo-dorado);">
+                        <strong style="color: var(--amarillo-dorado);">2. RECEPTOR</strong> - La persona que recibe el mensaje
+                    </div>
+                    <div class="elemento-esquema" style="border-left-color: #28a745;">
+                        <strong style="color: #28a745;">3. MENSAJE</strong> - La información que se transmite
+                    </div>
+                    <div class="elemento-esquema" style="border-left-color: #007bff;">
+                        <strong style="color: #007bff;">4. CANAL</strong> - El medio por el cual viaja (voz, escrito, etc.)
+                    </div>
+                    <div class="elemento-esquema" style="border-left-color: #6f42c1;">
+                        <strong style="color: #6f42c1;">5. RETROALIMENTACIÓN</strong> - La respuesta del receptor
+                    </div>
+                </div>
+
+                <p style="margin-top: 25px;"><strong>Ejemplo:</strong> En una clase, el profesor (emisor) explica un tema (mensaje) usando su voz (canal) a los estudiantes (receptores), quienes responden con preguntas (retroalimentación).</p>
+            </div>
+
+            <!-- DIAPOSITIVA 7: EXPLORACIÓN VISUAL -->
+            <div class="diapositiva contenido-principal">
+                <h2>🔍 Exploración Visual Interactiva</h2>
+                <p>Haz clic en cada elemento para descubrir su función en la comunicación:</p>
+
+                <div class="explorador">
+                    <div class="imagen-explorador" id="imagen-principal">
+                        💬
+                        <div class="etiqueta-elemento" style="top: 20px; left: 20px;" onclick="mostrarInfoExplorador(this, '👤 EMISOR', 'Es la persona que genera y envía el mensaje. Decide qué comunicar, cómo decirlo y a quién dirigirse.')">
+                            EMISOR
+                        </div>
+                        <div class="etiqueta-elemento" style="top: 20px; right: 20px;" onclick="mostrarInfoExplorador(this, '👂 RECEPTOR', 'Es la persona que recibe el mensaje. Su tarea es escuchar atentamente y entender lo que se comunica.')">
+                            RECEPTOR
+                        </div>
+                        <div class="etiqueta-elemento" style="bottom: 20px; left: 50%; transform: translateX(-50%);" onclick="mostrarInfoExplorador(this, '💭 MENSAJE', 'Es la información, idea o sentimiento que el emisor quiere transmitir. Puede ser una palabra, frase, gesto o emoción.')">
+                            MENSAJE
+                        </div>
+                    </div>
+                    <p class="instruccion-interactiva">👆 Haz clic en cada etiqueta para aprender qué hace en la comunicación</p>
+                </div>
+
+                <div id="info-explorador" style="background: linear-gradient(135deg, var(--amarillo-dorado) 0%, var(--naranja-quemado) 100%); color: white; padding: 25px; border-radius: 12px; margin-top: 25px; display: none; animation: slideDown 0.4s ease;">
+                    <p style="font-size: 1.3em; font-weight: bold; margin-bottom: 10px;" id="titulo-info"></p>
+                    <p style="font-size: 1.1em; line-height: 1.6;" id="descripcion-info"></p>
+                </div>
+            </div>
+
+            <!-- DIAPOSITIVA 8: ACTIVIDAD DE COMPRENSIÓN -->
+            <div class="diapositiva contenido-principal">
+                <h2>✅ Actividad de Comprensión</h2>
+
+                <div class="actividad">
+                    <div class="pregunta-multiple">
+                        <p>¿Cuál de los siguientes es un ejemplo de comunicación no verbal?</p>
+
+                        <div class="opcion" onclick="verificarRespuesta(this, true, '¡Correcto! Los gestos y expresiones faciales son formas no verbales de comunicación.', '¡Incorrecto! Intenta nuevamente. Recuerda que la comunicación no verbal no usa palabras.')">
+                            ✋ Levantar la mano para pedir permiso
+                        </div>
+
+                        <div class="opcion" onclick="verificarRespuesta(this, false, '¡Correcto! Los gestos y expresiones faciales son formas no verbales de comunicación.', '¡Incorrecto! Intenta nuevamente. Recuerda que la comunicación no verbal no usa palabras.')">
+                            🗣️ Responder una pregunta en voz alta
+                        </div>
+
+                        <div class="opcion" onclick="verificarRespuesta(this, false, '¡Correcto! Los gestos y expresiones faciales son formas no verbales de comunicación.', '¡Incorrecto! Intenta nuevamente. Recuerda que la comunicación no verbal no usa palabras.')">
+                            ✏️ Escribir en la pizarra
+                        </div>
+
+                        <div class="opcion" onclick="verificarRespuesta(this, false, '¡Correcto! Los gestos y expresiones faciales son formas no verbales de comunicación.', '¡Incorrecto! Intenta nuevamente. Recuerda que la comunicación no verbal no usa palabras.')">
+                            📖 Leer un texto en voz alta
+                        </div>
+
+                        <div class="retroalimentacion" id="retro-1"></div>
+                        <button class="boton-reintentar" onclick="reiniciarActividad('#retro-1', '.opcion')">Reintentar</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DIAPOSITIVA 9: JUEGO EDUCATIVO -->
+            <div class="diapositiva contenido-principal">
+                <h2>🎮 Juego: Clasificación de Comunicación</h2>
+                
+                <p>Haz clic en cada tarjeta para clasificarla como <strong style="color: var(--naranja-quemado);">VERBAL</strong> o <strong style="color: var(--amarillo-dorado);">NO VERBAL</strong>:</p>
+
+                <div class="juego-contenedor">
+                    <p style="margin-bottom: 20px; font-weight: bold; color: var(--azul-oscuro);">Ejemplo: "Decir buenos días" →</p>
+                    
+                    <div class="tarjeta-clasificacion" onclick="clasificarJuego(this, true, 'VERBAL', '¡Excelente! Decir palabras es comunicación verbal. Intenta el siguiente.', 'Recuerda, VERBAL usa palabras. Intenta nuevamente.')">
+                        🗣️ VERBAL
+                    </div>
+                    
+                    <div class="tarjeta-clasificacion" onclick="clasificarJuego(this, false, 'VERBAL', '¡Excelente! Decir palabras es comunicación verbal. Intenta el siguiente.', 'Recuerda, VERBAL usa palabras. Intenta nuevamente.')">
+                        ❌ NO VERBAL
+                    </div>
+                </div>
+
+                <div class="juego-contenedor" style="margin-top: 30px;">
+                    <p style="margin-bottom: 20px; font-weight: bold; color: var(--azul-oscuro);">Ejemplo: "Sonreír para mostrar alegría" →</p>
+                    
+                    <div class="tarjeta-clasificacion" onclick="clasificarJuego(this, false, 'NO VERBAL', '¡Correcto! Las expresiones son NO VERBAL. Continúa...', 'Recuerda, NO VERBAL no usa palabras. Intenta de nuevo.')">
+                        🗣️ VERBAL
+                    </div>
+                    
+                    <div class="tarjeta-clasificacion" onclick="clasificarJuego(this, true, 'NO VERBAL', '¡Correcto! Las expresiones son NO VERBAL. Continúa...', 'Recuerda, NO VERBAL no usa palabras. Intenta de nuevo.')">
+                        ✅ NO VERBAL
+                    </div>
+                </div>
+            </div>
+
+            <!-- DIAPOSITIVA 10: APLICACIÓN PRÁCTICA -->
+            <div class="diapositiva contenido-principal">
+                <h2>🌟 Aplicación Práctica</h2>
+
+                <div class="caso-practico">
+                    <div class="titulo">📍 Situación Real</div>
+                    <div class="descripcion">
+                        <strong>Tu amigo parece triste en el recreo, pero cuando le preguntas "¿Qué tal?", él responde rápidamente "Bien, nada nuevo".</strong>
+                    </div>
+                    <p style="color: var(--azul-oscuro); font-weight: bold; margin: 20px 0;">
+                        ¿Cuál sería la mejor forma de comunicarte en este caso?
+                    </p>
+                </div>
+
+                <div class="actividad">
+                    <div class="pregunta-multiple">
+                        <div class="opcion" onclick="verificarRespuesta(this, true, '¡Excelente! Esta es escucha activa: reconoces lo que observas y abres espacio para que él hable. Demuestras que realmente te importa.', 'Intenta de nuevo. Piensa en qué muestra que realmente quieres escucharlo.')">
+                            💭 Decir: "Parece que algo te preocupa. ¿Quieres hablar sobre eso? Estoy aquí para escucharte."
+                        </div>
+
+                        <div class="opcion" onclick="verificarRespuesta(this, false, '¡Excelente! Esta es escucha activa: reconoces lo que observas y abres espacio para que él hable. Demuestras que realmente te importa.', 'Intenta de nuevo. Piensa en qué muestra que realmente quieres escucharlo.')">
+                            ❌ Dejar pasar el tema y cambiar de conversación rápidamente
+                        </div>
+
+                        <div class="opcion" onclick="verificarRespuesta(this, false, '¡Excelente! Esta es escucha activa: reconoces lo que observas y abres espacio para que él hable. Demuestras que realmente te importa.', 'Intenta de nuevo. Piensa en qué muestra que realmente quieres escucharlo.')">
+                            🎮 Distraerlo con juegos sin preguntarle qué le pasa
+                        </div>
+
+                        <div class="opcion" onclick="verificarRespuesta(this, false, '¡Excelente! Esta es escucha activa: reconoces lo que observas y abres espacio para que él hable. Demuestras que realmente te importa.', 'Intenta de nuevo. Piensa en qué muestra que realmente quieres escucharlo.')">
+                            📱 Ignorarlo y estar pendiente del celular
+                        </div>
+
+                        <div class="retroalimentacion" id="retro-practico"></div>
+                        <button class="boton-reintentar" onclick="reiniciarActividad('#retro-practico', '.opcion')">Reintentar</button>
+                    </div>
+                </div>
+
+                <p style="margin-top: 25px; background: linear-gradient(135deg, var(--azul-claro-bg) 0%, #e8f4ff 100%); padding: 20px; border-radius: 8px; color: var(--azul-oscuro); border-left: 6px solid var(--naranja-quemado);">
+                    <strong>✨ Aprendizaje clave:</strong> La comunicación efectiva requiere no solo hablar, sino también escuchar con atención genuina. Los gestos, el tono y la disponibilidad comunican tanto como las palabras.
+                </p>
+            </div>
+
+            <!-- DIAPOSITIVA 11: REPASO FINAL -->
+            <div class="diapositiva contenido-principal">
+                <h2>📋 Repaso Final</h2>
+
+                <div class="pregunta-repaso">
+                    <p>1. ¿Cuáles son los 5 elementos básicos de la comunicación?</p>
+                    <div class="opcion" onclick="verificarRepaso(this, true, 'Correcto: Emisor, Receptor, Mensaje, Canal y Retroalimentación.', 'Revisa los elementos en la diapositiva 6.')">
+                        Emisor, Receptor, Mensaje, Canal y Retroalimentación
+                    </div>
+                    <div class="opcion" onclick="verificarRepaso(this, false, 'Correcto: Emisor, Receptor, Mensaje, Canal y Retroalimentación.', 'Revisa los elementos en la diapositiva 6.')">
+                        Solo Emisor y Receptor
+                    </div>
+                    <div class="retroalimentacion" id="retro-repaso-1"></div>
+                </div>
+
+                <div class="pregunta-repaso">
+                    <p>2. ¿Qué es la comunicación no verbal?</p>
+                    <div class="opcion" onclick="verificarRepaso(this, true, 'Correcto: Es la que usa gestos, expresiones y movimientos.', 'Intenta nuevamente. Piensa sin palabras.')">
+                        Usar gestos, expresiones faciales y movimientos
+                    </div>
+                    <div class="opcion" onclick="verificarRepaso(this, false, 'Correcto: Es la que usa gestos, expresiones y movimientos.', 'Intenta nuevamente. Piensa sin palabras.')">
+                        Solo hablar en voz alta
+                    </div>
+                    <div class="retroalimentacion" id="retro-repaso-2"></div>
+                </div>
+
+                <div class="pregunta-repaso">
+                    <p>3. ¿Por qué es importante la retroalimentación en la comunicación?</p>
+                    <div class="opcion" onclick="verificarRepaso(this, true, 'Excelente: Confirma que el receptor entendió el mensaje correctamente.', 'Piensa en cómo confirmas que alguien entiende lo que dices.')">
+                        Porque confirma que el receptor entendió el mensaje
+                    </div>
+                    <div class="opcion" onclick="verificarRepaso(this, false, 'Excelente: Confirma que el receptor entendió el mensaje correctamente.', 'Piensa en cómo confirmas que alguien entiende lo que dices.')">
+                        Porque no es importante
+                    </div>
+                    <div class="retroalimentacion" id="retro-repaso-3"></div>
+                </div>
+            </div>
+
+            <!-- DIAPOSITIVA 12: METACOGNICIÓN -->
+            <div class="diapositiva contenido-principal">
+                <h2>🧠 Reflexión sobre tu Aprendizaje</h2>
+
+                <div class="reflexion-contenedor">
+                    <p class="pregunta-reflexion-final">
+                        Ahora que terminaste la lección, piensa:
+                    </p>
+
+                    <div class="area-reflexion">
+                        <p style="font-weight: bold; margin-bottom: 15px;">❓ ¿Qué aprendí hoy?</p>
+                        <p style="font-size: 0.95em;">Identifica los conceptos más importantes que recuerdas.</p>
+                    </div>
+
+                    <div class="area-reflexion">
+                        <p style="font-weight: bold; margin-bottom: 15px;">⭐ ¿Cuál fue lo más importante?</p>
+                        <p style="font-size: 0.95em;">¿Qué idea crees que te será más útil en tu vida?</p>
+                    </div>
+
+                    <div class="area-reflexion">
+                        <p style="font-weight: bold; margin-bottom: 15px;">💪 ¿Qué necesito practicar más?</p>
+                        <p style="font-size: 0.95em;">¿En qué aspecto de la comunicación podrías mejorar?</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DIAPOSITIVA 13: CIERRE Y RECONOCIMIENTO -->
+            <div class="diapositiva cierre-contenedor">
+                <h2>🎉 ¡Excelente Trabajo!</h2>
+                <div class="sello-logro">🏆</div>
+                
+                <div class="mensaje-cierre">
+                    <p style="font-size: 1.2em; margin-bottom: 20px;">
+                        <strong>Has completado la Lección 1</strong> sobre Expresión Oral y Comunicación
+                    </p>
+                    <p style="margin-bottom: 25px;">
+                        Ahora entienden que <strong>comunicar es mucho más que hablar</strong>. Es un proceso donde intervienen múltiples elementos, y ser un buen comunicador es una habilidad que te abrirá puertas en tu educación y en tu vida.
+                    </p>
+                    <p style="font-size: 1.05em; font-weight: 500;">
+                        ✨ Continúa practicando la escucha activa y la expresión clara cada día ✨
+                    </p>
+                    <p style="margin-top: 30px; font-size: 0.95em; opacity: 0.9;">
+                        Próxima lección: Técnicas de Presentación en Público
+                    </p>
+                </div>
+            </div>
+
+            <!-- Controles de navegación -->
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 20px 30px; background: white; border-top: 1px solid #eee;">
+                <button class="flecha" id="btn-anterior" onclick="irAnterior()">⬅️</button>
+                <button class="flecha" id="btn-siguiente" onclick="irSiguiente()">➡️</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let diapositivaActual = 1;
+        const totalDiapositivas = document.querySelectorAll('.diapositiva').length;
+
+        function mostrarDiapositiva(numero) {
+            if (numero < 1) {
+                numero = 1;
+            } else if (numero > totalDiapositivas) {
+                numero = totalDiapositivas;
+            }
+
+            // Ocultar todas
+            document.querySelectorAll('.diapositiva').forEach(d => {
+                d.classList.remove('activa');
+            });
+
+            // Mostrar la actual
+            document.querySelectorAll('.diapositiva')[numero - 1].classList.add('activa');
+
+            // Actualizar números
+            document.getElementById('diapositiva-actual').textContent = numero;
+            document.getElementById('total-diapositivas').textContent = totalDiapositivas;
+
+            // Controlar botones
+            document.getElementById('btn-anterior').disabled = numero === 1;
+            document.getElementById('btn-siguiente').disabled = numero === totalDiapositivas;
+
+            // Scroll al inicio
+            document.querySelector('.diapositiva.activa').scrollTop = 0;
+
+            diapositivaActual = numero;
+        }
+
+        function irAnterior() {
+            mostrarDiapositiva(diapositivaActual - 1);
+        }
+
+        function irSiguiente() {
+            mostrarDiapositiva(diapositivaActual + 1);
+        }
+
+        function verificarRespuesta(elemento, esCorrecta, mensajeExito, mensajeError) {
+            const contenedorMensaje = elemento.parentElement.querySelector('.retroalimentacion');
+            
+            if (esCorrecta) {
+                contenedorMensaje.innerHTML = `<strong>✓ ${mensajeExito}</strong>`;
+                contenedorMensaje.classList.add('correcta', 'visible');
+                elemento.classList.add('seleccionada');
+            } else {
+                contenedorMensaje.innerHTML = `<strong>✗ ${mensajeError}</strong>`;
+                contenedorMensaje.classList.remove('correcta');
+                contenedorMensaje.classList.add('incorrecta', 'visible');
+            }
+
+            // Mostrar botón reintentar
+            elemento.parentElement.querySelector('.boton-reintentar').style.display = 'block';
+        }
+
+        function reiniciarActividad(selectRespuesta, selectOpciones) {
+            document.querySelector(selectRespuesta).innerHTML = '';
+            document.querySelector(selectRespuesta).classList.remove('correcta', 'incorrecta', 'visible');
+            document.querySelectorAll(selectOpciones).forEach(o => {
+                o.classList.remove('seleccionada');
+            });
+        }
+
+        function clasificarJuego(elemento, esCorrecta, tipo, mensajeExito, mensajeError) {
+            if (esCorrecta) {
+                elemento.classList.add('correcta');
+                alert(mensajeExito);
+            } else {
+                elemento.classList.add('incorrecta');
+                setTimeout(() => {
+                    elemento.classList.remove('incorrecta');
+                }, 500);
+                alert(mensajeError);
+            }
+        }
+
+        function mostrarInfoExplorador(elemento, titulo, descripcion) {
+            const infoBox = document.getElementById('info-explorador');
+            const tituloInfo = document.getElementById('titulo-info');
+            const descripcionInfo = document.getElementById('descripcion-info');
+            
+            tituloInfo.textContent = titulo;
+            descripcionInfo.textContent = descripcion;
+            infoBox.style.display = 'block';
+            
+            // Scroll suave hacia la caja de información
+            infoBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function verificarRepaso(elemento, esCorrecta, mensajeExito, mensajeError) {
+            const contenedorMensaje = elemento.parentElement.querySelector('.retroalimentacion');
+            
+            if (esCorrecta) {
+                contenedorMensaje.innerHTML = `<strong>✓ ${mensajeExito}</strong>`;
+                contenedorMensaje.classList.add('correcta', 'visible');
+                elemento.classList.add('seleccionada');
+            } else {
+                contenedorMensaje.innerHTML = `<strong>✗ ${mensajeError}</strong>`;
+                contenedorMensaje.classList.remove('correcta');
+                contenedorMensaje.classList.add('incorrecta', 'visible');
+            }
+        }
+
+        // Inicializar
+        mostrarDiapositiva(1);
+
+        // Navegación con teclado
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') irAnterior();
+            if (e.key === 'ArrowRight') irSiguiente();
+        });
+    </script>
+</body>
+</html>
